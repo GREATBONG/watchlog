@@ -56,7 +56,9 @@ This token can only touch `watchlog-data`. It can't see your other repositories 
 
 1. On the PC, open **Settings → Link another device** and press **Copy code**. Send the code to yourself any way you like (a note, a chat with yourself, email). It's locked with your passphrase, so it's useless to anyone who doesn't know it.
 2. On the phone, open <https://greatbong.github.io/watchlog/>:
-   - **Android (Chrome):** menu **⋮ → Install app** (or *Add to Home screen*).
+   - **Android (Chrome):** menu **⋮ → Add to Home screen → Install**. Choose **Install**, not *Create shortcut*.
+     If the menu shows **Open in Chrome**, the link opened inside another app (WhatsApp, Gmail, …), whose built-in browser can only make shortcuts. Tap **Open in Chrome** first, or type the address into Chrome yourself.
+     Still only a shortcut? Delete any old Watchlog shortcut, make sure the phone has some free storage, and try again: Chrome needs the Play Store to build the installed app.
    - **iPhone (Safari):** **Share** button → **Add to Home Screen**. Always open Watchlog from the Home Screen icon. iPhones may clear data of websites that haven't been opened for a while, but not of apps added to the Home Screen.
 3. Open Watchlog from the new icon, tap **I already use Watchlog on another device**, paste the code and type your passphrase.
 

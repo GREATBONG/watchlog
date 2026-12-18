@@ -170,6 +170,7 @@ async function drawDevice() {
   if (!isInstalled()) {
     if (canInstall()) installHTML = `<button type="button" class="btn primary" data-act="install">${icon('download')} Install Watchlog as an app</button>`;
     else if (isAppleMobile()) installHTML = '<p class="note">To install on iPhone or iPad: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p>';
+    else if (/Android/.test(navigator.userAgent)) installHTML = '<p class="note">To install: in Chrome\'s <b>⋮</b> menu choose <b>Add to Home screen</b>, then <b>Install</b>. If the menu shows <b>Open in Chrome</b>, you\'re in another app\'s built-in browser, which can only make shortcuts: tap <b>Open in Chrome</b> first.</p>';
     else installHTML = '<p class="note">To install: open your browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>';
   }
   box.innerHTML = `<h3>${icon('phone')} This device</h3>
