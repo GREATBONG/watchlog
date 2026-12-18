@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- The browser refuses every connection not listed here. Your list can only leave as a locked file to GitHub. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data: https://*.anilist.co https://static.tvmaze.com https://*.wikimedia.org; connect-src 'self' https://api.github.com https://graphql.anilist.co https://kitsu.io https://kitsu.app https://api.tvmaze.com https://en.wikipedia.org https://www.wikidata.org https://*.anilist.co https://static.tvmaze.com https://*.wikimedia.org; font-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A private log of the anime, series and movies you watch.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#171412" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F1EA" media="(prefers-color-scheme: light)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Watchlog">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <title>Watchlog</title>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-in">
+      <div class="brand"><span class="brand-logo" id="brandLogo"></span><span class="brand-name">Watchlog</span></div>
+      <label class="search top-search"><span class="search-icon" id="searchIcon"></span><input id="q" type="search" placeholder="Search your shelf" autocomplete="off" spellcheck="false" aria-label="Search your list"></label>
+      <div class="topbar-actions">
+        <button type="button" class="pill sync" id="syncBtn" data-act="sync" data-state="off" aria-label="Sync"></button>
+        <button type="button" class="icon-btn" id="settingsBtn" data-act="settings" aria-label="Settings" title="Settings"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <nav class="kind-tabs" id="kindSeg" aria-label="Type">
+      <button type="button" data-kind="all" aria-pressed="true">Everything</button>
+      <button type="button" data-kind="anime" aria-pressed="false">Anime</button>
+      <button type="button" data-kind="series" aria-pressed="false">Series</button>
+      <button type="button" data-kind="movie" aria-pressed="false">Movies</button>
+    </nav>
+
+    <div class="home" id="home">
+      <section class="hero" id="hero" hidden></section>
+
+      <aside class="side" id="side">
+        <section class="panel-card" id="continuePanel" hidden>
+          <h2 class="section-title">Continue watching</h2>
+          <div class="cw-list" id="continueList"></div>
+        </section>
+        <section class="stats" id="stats" aria-label="Your numbers"></section>
+      </aside>
+
+      <div class="main-col">
+        <div class="shelves" id="shelves"></div>
+
+        <section class="library" id="library">
+          <div class="lib-head">
+            <h2 class="section-title"><span id="libTitle">Your shelf</span> <span class="lib-count" id="libCount"></span></h2>
+            <select id="sort" class="sort" aria-label="Sort by">
+              <option value="updated">Recently changed</option>
+              <option value="title">Title A–Z</option>
+              <option value="rating">My rating</option>
+              <option value="year">Release year</option>
+            </select>
+          </div>
+          <div class="chips" id="statusChips" role="group" aria-label="Status"></div>
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="empty" hidden></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="welcome-wrap" id="welcome" hidden></div>
+  </main>
+
+  <button type="button" class="fab" id="addBtn" data-act="add" aria-label="Add a title"></button>
+  <dialog class="sheet" id="sheet" aria-label="Details"></dialog>
+  <noscript><p class="fatal">Watchlog needs JavaScript to run.</p></noscript>
+</body>
+</html>
