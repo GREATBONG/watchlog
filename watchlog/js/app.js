@@ -338,6 +338,11 @@ function appMode() {
   };
   apply();
   matchMedia('(display-mode: standalone)').addEventListener?.('change', apply);
+  // Stay upright on phones right away (the manifest does the same once Chrome
+  // refreshes the installed app). Tablets and PCs can still turn.
+  if (isInstalled() && Math.min(screen.width, screen.height) < 600) {
+    screen.orientation?.lock?.('portrait').catch(() => {});
+  }
   document.addEventListener('contextmenu', (e) => {
     if (!document.documentElement.classList.contains('standalone') || !matchMedia('(pointer: coarse)').matches) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable], a[href], .synopsis')) return;
