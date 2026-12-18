@@ -8,6 +8,7 @@ import { prunePosters, showPosters } from './posters.js';
 import { episodeName } from './lookup.js';
 import { LOGO, icon } from './icons.js';
 import { initLock, whenUnlocked } from './lock.js';
+import { isInstalled } from './install.js';
 import {
   KINDS, MOODS, MOOD_LABEL, SHORT_STATUS, STATUSES, STATUS_LABEL, afterEpisode, cardSubtitle, factsLine,
   inProgress, normalProgress, paintScrubs, posterHTML, progressLabel, resumeText, runtimeOf, scrubHTML,
@@ -325,7 +326,27 @@ function registerServiceWorker() {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
+// Installed (opened from its icon), Watchlog behaves like an app: no pinch-zoom
+// and no browser menus on long-press. In a browser tab it stays a normal page.
+const VIEWPORT = 'width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content';
+function appMode() {
+  const apply = () => {
+    const installed = isInstalled();
+    document.documentElement.classList.toggle('standalone', installed);
+    const meta = document.querySelector('meta[name="viewport"]');
+    if (meta) meta.content = installed ? `${VIEWPORT}, maximum-scale=1, user-scalable=no` : VIEWPORT;
+  };
+  apply();
+  matchMedia('(display-mode: standalone)').addEventListener?.('change', apply);
+  document.addEventListener('contextmenu', (e) => {
+    if (!document.documentElement.classList.contains('standalone') || !matchMedia('(pointer: coarse)').matches) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable], a[href], .synopsis')) return;
+    e.preventDefault();
+  });
+}
+
 async function start() {
+  appMode();
   initLock(); // before anything of the list is drawn
   const shared = takeSharedFromAddress();
   $('#brandLogo').innerHTML = LOGO;
