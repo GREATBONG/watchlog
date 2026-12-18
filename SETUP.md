@@ -62,6 +62,15 @@ This token can only touch `watchlog-data`. It can't see your other repositories 
 
 Done. Changes sync on their own: a few seconds after you edit something, when you reopen the app, and every few minutes while it's open. The pill at the top shows the sync status; tap it to sync right away.
 
+## 4. Lock it with Windows Hello or your fingerprint (optional, on each device)
+
+In Watchlog, open **Settings → App lock → Turn on the lock** and confirm with Windows Hello (PC) or your fingerprint or face (phone). From then on Watchlog asks for it when it opens, and again after you've been away for a while (1 minute by default; change it under **Lock again**). The lock icon at the top locks it right away.
+
+- Your fingerprint or face never reaches Watchlog: the device checks you and only answers yes or no. There's no server involved.
+- The device saves a passkey called **Watchlog lock**, holding no name or email. On Android it may show up in Google Password Manager, and on iPhone in Passwords.
+- **If the device's unlock ever stops working** (say, after resetting Windows Hello), choose **Use my sync passphrase** on the lock screen. Without sync, the only way back in is **Can't unlock? → Erase Watchlog on this device**, then restoring a backup file. So turn on sync or download a backup before turning on the lock.
+- The lock keeps people out of the app on an unlocked device. Someone with full control of your computer and its developer tools could still read the data the browser stores, as with any website. The copy on GitHub is always encrypted with your passphrase.
+
 ---
 
 ## Using it
@@ -95,6 +104,7 @@ The app's files live in the `watchlog` folder of the [GREATBONG/watchlog](https:
   - **Shared links** are read inside the app. The page address they arrive in is answered on your device, so even GitHub's web server doesn't see them.
   - **Your Netflix history file** is read on your device and never uploaded; only each title's name is looked up, the same as typing it into *Add*.
   - **Poster images** are downloaded once from those same sites and then kept on the device.
+- **The app lock** works entirely on your device, through your browser's passkey support. Nothing about it is sent anywhere.
 - **Want to hide your IP address too?** Use a VPN while using Watchlog.
 - The page blocks connections to any site not on that short list, so even a bug couldn't send your data somewhere else.
 - The public repository and the published app are anonymous: commits use GitHub's private no-reply address, not your email.

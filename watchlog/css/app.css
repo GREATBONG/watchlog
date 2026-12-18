@@ -682,6 +682,34 @@ details.fold.inner > summary { text-transform: none; letter-spacing: 0; font-siz
 .imp-row .r-alt { font-family: var(--sans); font-style: normal; font-size: 12.5px; }
 .steps.small { margin: 0 0 14px; font-size: 13.5px; }
 
+/* App lock */
+html.locked body > :not(dialog.lock) { visibility: hidden !important; }
+html.veiled body > :not(dialog.lock) { filter: blur(26px); }
+dialog.lock {
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  border: 0; background: var(--bg); color: var(--text); overflow: auto;
+}
+dialog.lock[open] { display: grid; place-items: center; }
+dialog.lock::backdrop { background: var(--bg); }
+.lock-card {
+  width: min(100%, 420px); padding: 40px 28px 24px; text-align: center;
+  border: 1px solid var(--line); border-radius: 28px;
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 13%, var(--surface)), var(--surface) 72%);
+}
+.lock-card .logo { width: 64px; height: 64px; margin: 0 auto 18px; display: block; border-radius: 17px; box-shadow: var(--shadow-soft); }
+.lock-title { margin: 0 0 8px; font-family: var(--serif); font-size: 29px; font-weight: 600; line-height: 1.15; }
+.lock-sub { margin: 0 0 24px; color: var(--text-2); }
+.lock-go { height: 52px; font-size: 16px; }
+.lock-msg { margin: 14px 0 0; font-size: 14px; color: var(--text-2); }
+.lock-pass, .lock-help { margin-top: 18px; text-align: left; }
+.lock-help { font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.lock-help p { margin: 0 0 12px; }
+.lock-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 16px; }
+.lock-links button { padding: 8px 2px; border: 0; background: none; color: var(--text-2); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lock-links button:hover { color: var(--text); }
+.set-section .fld + .actions { margin-top: 14px; }
+
 /* Settings */
 .set-section { margin-top: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
 .set-section h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-family: var(--serif); font-size: 19px; font-weight: 600; }

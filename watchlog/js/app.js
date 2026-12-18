@@ -7,6 +7,7 @@ import { hasPendingChanges, initSync, onSyncChange, scheduleSync, syncNow, syncS
 import { prunePosters, showPosters } from './posters.js';
 import { episodeName } from './lookup.js';
 import { LOGO, icon } from './icons.js';
+import { initLock, whenUnlocked } from './lock.js';
 import {
   KINDS, MOODS, MOOD_LABEL, SHORT_STATUS, STATUSES, STATUS_LABEL, afterEpisode, cardSubtitle, factsLine,
   inProgress, normalProgress, paintScrubs, posterHTML, progressLabel, resumeText, runtimeOf, scrubHTML,
@@ -325,6 +326,7 @@ function registerServiceWorker() {
 }
 
 async function start() {
+  initLock(); // before anything of the list is drawn
   const shared = takeSharedFromAddress();
   $('#brandLogo').innerHTML = LOGO;
   $('#settingsBtn').innerHTML = icon('settings');
@@ -376,7 +378,7 @@ async function start() {
   }, 5 * 60_000);
 
   registerServiceWorker();
-  if (shared) openFromShare(shared);
+  if (shared) whenUnlocked().then(() => openFromShare(shared));
   prunePosters(store.list().map((e) => e.poster).filter(Boolean)).catch(() => {});
 }
 

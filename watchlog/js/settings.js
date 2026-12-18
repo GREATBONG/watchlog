@@ -12,6 +12,7 @@ import {
 } from './sync.js';
 import { canInstall, isAppleMobile, isInstalled, onInstallChange, promptInstall } from './install.js';
 import { openNetflixImport } from './importer.js';
+import { drawLockSettings } from './lock.js';
 
 let view = 'main';
 let root = null;
@@ -68,6 +69,7 @@ function draw() {
   root.innerHTML = `<div class="sheet-inner settings">${html}</div>`;
   if (view === 'main') {
     drawSync();
+    drawLockSettings(root.querySelector('[data-lock]'));
     drawDevice();
   }
 }
@@ -77,6 +79,8 @@ function draw() {
 function mainHTML() {
   return `${bar('Settings')}
     <section class="set-section" data-sync></section>
+
+    <section class="set-section" data-lock></section>
 
     <section class="set-section">
       <h3>${icon('download')} Backup</h3>

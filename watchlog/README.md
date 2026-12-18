@@ -6,5 +6,6 @@ This folder holds **only the app**. It contains no personal data. Each person's 
 
 - Installable on desktop and phone (a Progressive Web App), works offline
 - Add titles by name, by sharing or pasting a link from a streaming app, or by importing a Netflix viewing history
+- Optional app lock with Windows Hello, fingerprint or face (passkeys, checked on the device)
 - No accounts, no analytics, no cookies
 - Posters and episode lists from AniList, TVmaze and Wikipedia/Wikidata

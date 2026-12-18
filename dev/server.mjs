@@ -10,7 +10,8 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../watchlog');
+const DEV = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(DEV, '../watchlog');
 const PORTS = [5173, 5174];
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -75,10 +76,14 @@ async function handler(req, res) {
   let rel = decodeURIComponent(url.pathname);
   if (rel.endsWith('/')) rel += 'index.html';
   if (rel === '/share-target') rel = '/index.html'; // what the service worker does when installed
+  if (rel === '/__dev/fake-passkey.js') return send(res, 200, await readFile(path.join(DEV, 'fake-passkey.js')), TYPES['.js']);
   const file = path.resolve(ROOT, `.${rel}`);
   if (!file.startsWith(ROOT)) return send(res, 403, 'Forbidden', 'text/plain');
   try {
-    send(res, 200, await readFile(file), TYPES[path.extname(file)] || 'application/octet-stream');
+    let body = await readFile(file);
+    // Test only: a pretend fingerprint reader (does nothing unless turned on; see dev/fake-passkey.js).
+    if (path.extname(file) === '.html') body = String(body).replace('<head>', '<head>\n  <script src="/__dev/fake-passkey.js"></script>');
+    send(res, 200, body, TYPES[path.extname(file)] || 'application/octet-stream');
   } catch {
     send(res, 404, 'Not found', 'text/plain');
   }

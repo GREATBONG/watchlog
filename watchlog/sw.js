@@ -2,7 +2,7 @@
 // cache; when online, fresh copies are fetched first so updates show up on
 // their own. Requests to other sites are never touched here.
 
-const CACHE = 'watchlog-app-v3';
+const CACHE = 'watchlog-app-v4';
 const FILES = [
   './',
   'index.html',
@@ -17,10 +17,12 @@ const FILES = [
   'js/importer.js',
   'js/install.js',
   'js/links.js',
+  'js/lock.js',
   'js/lookup.js',
   'js/merge.js',
   'js/model.js',
   'js/netflix.js',
+  'js/passkey.js',
   'js/posters.js',
   'js/resolve.js',
   'js/settings.js',

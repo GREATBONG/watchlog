@@ -8,7 +8,7 @@ import { kv } from './db.js';
 import { GitHubStore } from './github.js';
 import {
   KDF_ROUNDS, WrongPassphraseError, deriveKey, fromBase64, lockList, makeSetupCode,
-  newSalt, parseVault, readSetupCode, toBase64, unlockList, vaultSalt,
+  newSalt, parseVault, randomBytes, readSetupCode, toBase64, unlockList, vaultSalt,
 } from './vault.js';
 import { mergeEntries, sameEntries } from './merge.js';
 
@@ -73,6 +73,29 @@ export async function connectFirstDevice({ owner, repo, token, passphrase }) {
   }
   await saveConfig({ owner: gh.owner, repo: gh.repo, token: gh.token, path: gh.path, salt: toBase64(salt), rounds, key });
   return syncNow();
+}
+
+/** Does this device keep a sync key (so the passphrase can open the app lock)? */
+export async function hasSyncKey() {
+  return Boolean((config || (await kv.get('sync')))?.key);
+}
+
+/**
+ * Check a passphrase against this device's sync key, without going online:
+ * seal a random value with the saved key and see if the typed one opens it.
+ */
+export async function checkPassphrase(passphrase) {
+  const c = config || (await kv.get('sync'));
+  if (!c?.key || !passphrase) return false;
+  const typed = await deriveKey(passphrase, fromBase64(c.salt), c.rounds);
+  const iv = randomBytes(12);
+  const sealed = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, c.key, randomBytes(16));
+  try {
+    await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, typed, sealed);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** Another device: connect using a setup code plus the passphrase. */
