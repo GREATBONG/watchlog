@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Run the checks
-        run: node --test tests/
+        run: node --test "tests/*.test.mjs"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

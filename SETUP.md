@@ -114,5 +114,5 @@ Then open `http://localhost:5173`. The test server includes a fake, in-memory Gi
 Run the automated checks with:
 
 ```powershell
-node --test tests/
+node --test "tests/*.test.mjs"
 ```
